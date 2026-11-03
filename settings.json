@@ -76,6 +76,11 @@
       "description": "macOS Sequoia+ Writing Tools behavior. Unknown values are ignored.",
       "enum": ["none", "complete", "limited", null]
     },
+    "editor.writingToolsAffordance": {
+      "type": ["string", "null"],
+      "description": "Visibility of the floating Writing Tools button. systemDefault follows macOS, alwaysHidden hides it, and completeModeOnly allows it only in complete Writing Tools mode. Does not disable Writing Tools itself. Default: systemDefault.",
+      "enum": ["systemDefault", "alwaysHidden", "completeModeOnly", null]
+    },
     "editor.undoGroupingInterval": {
       "type": ["number", "null"],
       "description": "Maximum time in milliseconds between edits for them to be grouped into a single undo step. Default: 300."
