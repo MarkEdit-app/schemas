@@ -8,13 +8,13 @@
   "definitions": {
     "installedExtension": {
       "type": "object",
-      "description": "An installed JavaScript extension or CSS theme. Array position determines injection order within each format.",
+      "description": "An installed script or stylesheet. Array position determines injection order for scripts and ordinary stylesheets; CSS themes are selected in Settings.",
       "additionalProperties": false,
       "required": ["id", "file"],
       "properties": {
         "id": {
           "type": "string",
-          "description": "Extension identifier; kebab-case. Matches the registry entry when installed from the registry. An id that does not resolve in the registry index marks an unofficial (URL-lane) install.",
+          "description": "Stable extension identifier; kebab-case. Matches the registry entry when installed from the registry and is retained when the registry is unavailable.",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
         "version": {
@@ -38,7 +38,29 @@
         },
         "enabled": {
           "type": ["boolean", "null"],
-          "description": "Whether the extension is injected. Disabling skips injection without deleting the file. Default: true."
+          "description": "Whether the script or ordinary local stylesheet is injected. Disabling skips injection without deleting the file. Default: true. Registry CSS themes ignore this flag; choose a theme for each appearance in Settings instead."
+        },
+        "theme": {
+          "type": ["object", "null"],
+          "description": "App-managed metadata for an installed CSS theme. Stored locally so theme selection and styling work without the registry cache. Refreshed when the theme is updated.",
+          "additionalProperties": false,
+          "required": ["name", "colorScheme"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Theme display name."
+            },
+            "colorScheme": {
+              "type": "string",
+              "enum": ["light", "dark", "both"],
+              "description": "Palettes provided by the installed theme."
+            },
+            "colorPatterns": {
+              "type": ["array", "null"],
+              "items": { "type": "string" },
+              "description": "Preview palettes, each a comma-separated list of hex colors. For both schemes, light comes first."
+            }
+          }
         },
         "installDate": {
           "type": ["string", "null"],
