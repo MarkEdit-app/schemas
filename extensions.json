@@ -2,13 +2,13 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/MarkEdit-app/schemas/main/extensions.json",
   "title": "MarkEdit Extensions",
-  "description": "Schema for ~/Library/Containers/app.cyan.markedit/Data/Documents/extensions.json. Tracks the extension registry source and the installed extensions.",
+  "description": "Schema for ~/Library/Containers/app.cyan.markedit/Data/Documents/extensions.json. Tracks the registry source and installed extensions. Local .js files in scripts/ and .css files in styles/ are discovered automatically; editor.css remains a separate personal stylesheet.",
   "type": "object",
   "additionalProperties": false,
   "definitions": {
     "installedExtension": {
       "type": "object",
-      "description": "An installed extension. Array position is the injection order.",
+      "description": "An installed JavaScript extension or CSS theme. Array position determines injection order within each format.",
       "additionalProperties": false,
       "required": ["id", "file"],
       "properties": {
@@ -23,7 +23,7 @@
         },
         "url": {
           "type": ["string", "null"],
-          "description": "Source the file was downloaded from. Absent for files dropped into scripts/ manually.",
+          "description": "Source the file was downloaded from. Absent for local files without a download source.",
           "format": "uri"
         },
         "sha256": {
@@ -33,8 +33,8 @@
         },
         "file": {
           "type": "string",
-          "description": "Filename under scripts/, e.g. \"markedit-preview.js\".",
-          "pattern": "\\.js$"
+          "description": "JavaScript filename under scripts/ (e.g. \"markedit-preview.js\") or CSS theme filename under styles/ (e.g. \"markedit-theme-ayu.css\"). CSS themes require MarkEdit v1.38.0+.",
+          "pattern": "\\.(?:js|css)$"
         },
         "enabled": {
           "type": ["boolean", "null"],
@@ -65,7 +65,7 @@
     },
     "installed": {
       "type": ["array", "null"],
-      "description": "Installed extensions, in injection order.",
+      "description": "Installed JavaScript extensions and CSS themes, in injection order within each format.",
       "items": { "$ref": "#/definitions/installedExtension" }
     }
   }
